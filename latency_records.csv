@@ -1,0 +1,10 @@
+timestamp_utc,probe_source,provider,endpoint,auth_mode,status,http_status,resolved_ip,dns_ms,tcp_ms,tls_ms,ttfb_ms,total_ms,error
+2026-12-03T16:17:05Z,github-actions-ubuntu,OpenAI,https://api.openai.com/v1/models,unauthenticated,ok,401,172.66.0.243,7.69,2.01,4.85,120.96,140.75,
+2026-12-03T16:17:05Z,github-actions-ubuntu,Anthropic,https://api.anthropic.com/v1/models,unauthenticated,ok,401,160.79.104.10,2.69,1.90,4.69,75.97,90.04,
+2026-12-03T16:17:05Z,github-actions-ubuntu,Google Gemini,https://generativelanguage.googleapis.com/v1beta/models,unauthenticated,ok,403,172.217.116.4,3.01,2.47,4.58,17.30,32.17,
+2026-12-03T16:17:05Z,github-actions-ubuntu,DeepSeek,https://api.deepseek.com/models,unauthenticated,ok,401,3.173.21.63,119.14,2.52,4.87,335.56,466.94,
+2026-12-03T16:17:06Z,github-actions-ubuntu,Mistral AI,https://api.mistral.ai/v1/models,unauthenticated,ok,401,172.66.2.203,4.76,2.05,6.09,153.79,171.45,
+2026-12-03T16:17:06Z,github-actions-ubuntu,Groq,https://api.groq.com/openai/v1/models,unauthenticated,ok,401,172.64.149.20,37.76,1.75,4.64,106.68,155.57,
+2026-12-03T16:17:06Z,github-actions-ubuntu,OpenRouter,https://openrouter.ai/api/v1/models,unauthenticated,ok,200,104.18.2.115,9.80,4.13,6.49,52.11,77.34,
+2026-12-03T16:17:06Z,github-actions-ubuntu,xAI,https://api.x.ai/v1/models,unauthenticated,ok,401,104.18.19.80,8.31,1.48,7.92,106.26,128.82,
+2026-12-03T16:17:06Z,github-actions-ubuntu,Alibaba Qwen,https://dashscope.aliyuncs.com/compatible-mode/v1/models,unauthenticated,ok,401,8.152.159.24,347.56,258.28,262.73,517.22,1390.57,
