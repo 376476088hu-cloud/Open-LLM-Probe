@@ -1,0 +1,74 @@
+name: Scheduled LLM Latency Probe
+
+on:
+  schedule:
+    # Run every 6 hours at 00:00, 06:00, 12:00, and 18:00 UTC
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "Number of probe iterations per provider"
+        required: false
+        default: "1"
+        type: string
+      timeout:
+        description: "Socket timeout in seconds per phase"
+        required: false
+        default: "10"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: llm-latency-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    name: Run Global LLM API Latency Probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Execute latency probe
+        env:
+          PROBE_SOURCE: github-actions-ubuntu
+          PROBE_RUNS: ${{ inputs.runs || '1' }}
+          PROBE_TIMEOUT: ${{ inputs.timeout || '10' }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+        run: |
+          python probe.py --output latency_records.csv --runs "${PROBE_RUNS}" --timeout "${PROBE_TIMEOUT}"
+
+      - name: Commit and push updated latency records
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add latency_records.csv
+          if git diff --cached --quiet; then
+            echo "No changes in latency_records.csv; skipping commit."
+            exit 0
+          fi
+
+          TIMESTAMP_UTC="$(date -u +'%Y-%m-%d %H:%M UTC')"
+          git commit -m "chore(data): append LLM latency records (${TIMESTAMP_UTC})"
+
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
