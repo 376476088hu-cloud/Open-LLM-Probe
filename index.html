@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open-LLM-Probe | API response times</title>
+<style>
+body{max-width:880px;margin:auto;padding:5vw;background:#0b1822;color:#eef8ff;font:17px/1.55 system-ui}
+a,small{color:#64e3bd}h1{font-size:clamp(30px,7vw,72px);letter-spacing:-.05em;margin:32px 0 0}
+p{max-width:680px;color:#b3c7d4}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:12px 4px;border-bottom:1px solid #284150}th{color:#76dfcb}meter{width:22vw;max-width:240px;margin-right:12px}
+@media(max-width:600px){meter{display:none}table{font-size:14px}}
+</style>
+<main><small>NETWORK MEASUREMENTS / MIT LICENSE</small>
+<h1>Open-LLM-Probe</h1>
+<p>A lightweight Python tool for measuring how long public LLM API endpoints take to respond. It records DNS lookup, TCP connection, TLS negotiation, time to first byte and total elapsed time.</p>
+<a href="https://github.com/376476088hu-cloud/Open-LLM-Probe">Source and setup guide ↗</a>
+<h2>Latest sample per provider</h2>
+<p>Static snapshot through 2026-12-17T12:03:13Z · 243 observations</p>
+<table><thead><tr><th>Provider</th><th>HTTP</th><th>Total time</th></tr></thead><tbody>
+<tr><td>Alibaba Qwen</td><td>401</td><td><meter min='0' max='1500' value='1129.31'></meter> 1129.31 ms</td></tr>
+<tr><td>Anthropic</td><td>401</td><td><meter min='0' max='1500' value='136.86'></meter> 136.86 ms</td></tr>
+<tr><td>DeepSeek</td><td>401</td><td><meter min='0' max='1500' value='907.65'></meter> 907.65 ms</td></tr>
+<tr><td>Google Gemini</td><td>403</td><td><meter min='0' max='1500' value='52.24'></meter> 52.24 ms</td></tr>
+<tr><td>Groq</td><td>401</td><td><meter min='0' max='1500' value='88.58'></meter> 88.58 ms</td></tr>
+<tr><td>Mistral AI</td><td>401</td><td><meter min='0' max='1500' value='243.86'></meter> 243.86 ms</td></tr>
+<tr><td>OpenAI</td><td>401</td><td><meter min='0' max='1500' value='239.25'></meter> 239.25 ms</td></tr>
+<tr><td>OpenRouter</td><td>200</td><td><meter min='0' max='1500' value='75.49'></meter> 75.49 ms</td></tr>
+<tr><td>xAI</td><td>401</td><td><meter min='0' max='1500' value='139.75'></meter> 139.75 ms</td></tr>
+</tbody></table>
+<h2>Reading the results</h2>
+<p>HTTP 401 means the server rejected an unauthenticated request. It still returned a measurable response. These timings reflect the network path and endpoint response, not token generation speed or model quality. Results vary by runner location and time.</p>
+<a href="https://github.com/376476088hu-cloud/Open-LLM-Probe/blob/8df892ee7412e1cd7766affa402c833cf2903516/latency_records.csv">Inspect the original measurements ↗</a></main></html>
